@@ -12,7 +12,7 @@ final class PhoneDisplay {
     // draws no more pixels than the screen has. kernel/identity.cpp accepts the same widths.
     static final int[] WIDTHS = {320, 346, 360, 390, 406, 460, 520};
     private final int shortSide, longSide, usableHeight;
-    private final boolean fillTall;
+    private final boolean fillTall, fitted;
     final int requestedWidth, points, quality, scale, width, height;
 
     PhoneDisplay(int requested, int quality) {
@@ -33,9 +33,16 @@ final class PhoneDisplay {
 
     PhoneDisplay(int requested, int quality, boolean saving, int shortSide, int longSide,
                  int navigation, boolean fillTall) {
+        this(requested, quality, saving, shortSide, longSide, navigation, fillTall, false);
+    }
+
+    /** fitted: the space between Android's bars (app mode), which may be shorter than an iPhone's. */
+    PhoneDisplay(int requested, int quality, boolean saving, int shortSide, int longSide,
+                 int navigation, boolean fillTall, boolean fitted) {
         this.shortSide = shortSide;
         this.longSide = longSide;
         this.fillTall = fillTall;
+        this.fitted = fitted;
         // Keep Auto's width tied to the physical panel. Only the tall-screen extension
         // uses the room left by MainActivity.aboveNavigationBar, down to the stock aspect.
         // Immersive still subtracts that inset when the panel is taller than 22.5:9, then
@@ -64,7 +71,7 @@ final class PhoneDisplay {
         // Keep the stock layout on tablets, foldable inner displays and unusually long screens.
         float ratio = shortSide > 0 ? (float) usableHeight / shortSide : 0;
         if (fillTall && ratio > 21f / 9) ratio = Math.min(ratio, TALL_MAX);
-        else if (ratio < 844f / 390 || ratio > 21f / 9) ratio = 844f / 390;
+        else if (ratio < (fitted ? 16f / 9 : 844f / 390) || ratio > 21f / 9) ratio = 844f / 390;
         // The iPhone 14 preset stays 390 × 844 pt even when Immersive would extend the layout.
         height = (requested == IPHONE_14 ? 844 : 2 * Math.round(points * ratio / 2)) * scale;
     }

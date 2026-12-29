@@ -241,7 +241,7 @@ enum Device {
         boolean immersive = c.getSharedPreferences(PhoneDisplay.PREFS, Context.MODE_PRIVATE)
                 .getBoolean(PhoneDisplay.IMMERSIVE, false);
         return new PhoneDisplay(points, quality, power != null && power.isPowerSaveMode(),
-                shortSide, longSide, navigation, immersive);
+                shortSide, longSide, navigation, immersive, fitted);
     }
 
     /** The long side, in physical pixels, that Android's status and navigation bars leave in portrait. */
