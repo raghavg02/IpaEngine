@@ -34,7 +34,6 @@ final class WebParts {
             String id = IpaApps.current(c);
             IpaApps.App app = id.isEmpty() || id.equals(IpaApps.NONE) ? null : IpaApps.find(c, id);
             if (app == null) return;
-            if (c.getSystemService(ConnectivityManager.class).isActiveNetworkMetered()) return;
             File store = new File(Kernel.home(c), "store.sock");
             try {
                 ask(store, "keyboard");
