@@ -927,7 +927,7 @@ void patch_tsd_sites(TSDSites& patches, vm::Range mapping = {}) {
 void patch_tsd_reads(int dir, const std::vector<vm::Range>& legacy) {
   for (int i = 0; i < g_nexec_maps; ++i) {
     TSDSites sites;
-    if (read_tsd_index(dir, i, sites)) {
+    if (!lazy::enabled() && read_tsd_index(dir, i, sites)) {
       // Share a stub allocation across the images of each executable mapping.
       patch_tsd_sites(sites, g_exec_maps[i]);
       continue;
@@ -936,6 +936,7 @@ void patch_tsd_reads(int dir, const std::vector<vm::Range>& legacy) {
     for (auto text : legacy) {
       if (text.lo < r.lo || text.hi > r.hi) continue;
       sites.clear();
+      lazy::fill(text.lo, text.hi - text.lo);  // Lazy store: before the fault handler.
       for (uint64_t pc = text.lo; pc + 4 <= text.hi; pc += 4) {
         const uint32_t insn = *reinterpret_cast<const uint32_t*>(pc);
         if (is_tsd_read(insn)) sites.emplace_back(pc, insn & 31);
