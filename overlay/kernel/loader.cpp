@@ -1683,6 +1683,8 @@ static int map_macho(const char* guest_path, uint32_t filetype, Image* out) {
           const bool seq_scan = (initprot & 4) && filetype == 2 && mapped >= 64 * 1024;
           if (seq_scan) (void)madvise(r, mapped, MADV_SEQUENTIAL);
           if (initprot & 4) {
+            auto* w = reinterpret_cast<uint32_t*>(vmaddr);
+            const std::vector<uint32_t>* candidates = nullptr;
             if (pieces) {
               // The pieces here now; the others when they come (lazy::map_code).
               struct Seg { uint64_t vmaddr, fileoff; } seg{vmaddr, base + fileoff};
@@ -1692,8 +1694,7 @@ static int map_macho(const char* guest_path, uint32_t filetype, Image* out) {
               }, &seg);
             } else if (filetype == 7 && filesize <= UINT32_MAX &&
                 (!darwin::g_macos_ssv || darwin::is_macos_sealed_guest_path(canonical))) {
-              auto* w = reinterpret_cast<uint32_t*>(vmaddr);
-              const std::vector<uint32_t>* candidates = &dyld_candidates(st, base + fileoff, w, filesize);
+              candidates = &dyld_candidates(st, base + fileoff, w, filesize);
               for (uint32_t i : *candidates) {
                 if (rewrite_thread_read(w[i])) flush_word(w + i);
               }
