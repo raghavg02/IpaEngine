@@ -1727,7 +1727,6 @@ public class MainActivity extends Activity {
             panel.clearFailure(first || Kernel.started());
             if (first && startScreen == null)
                 panel.setStatus(app.getString(R.string.status_first_boot), app.getString(R.string.status_first_boot_detail));
-            if (Kernel.started()) watchBoot(app);
         }, "boot").start();
         if (!isInPictureInPictureMode()) openCameraLink();
         haptics = HapticLink.open(this, startSound::outputLatencyMs);
@@ -1820,47 +1819,6 @@ public class MainActivity extends Activity {
         }
     };
 
-    /**
-     * A boot that ends after it started: ikernel is up, then its first process, launchd, exits
-     * (a guest process trapped, a daemon crash-looped until the system gave up) and the panel
-     * never answers. The panel used to keep the boot screen, and the reason stayed in
-     * files/ikernel.log, where only adb found it. This watches the system this app process
-     * started for five minutes and, when it ends, says so with the log's last word on it
-     * (Kernel.why: the guest process and its signal, launchd's status).
-     */
-    private void watchBoot(android.content.Context app) {
-        final int boot = Kernel.generation();  // this boot's: another one's end is not this one's
-        // A watcher of an earlier boot may still be alive (its report is dropped by Kernel.report):
-        // that is not a reason to leave this boot unwatched.
-        if (bootWatch != null && bootWatch.isAlive() && bootWatched == boot) return;
-        bootWatched = boot;
-        // A recreated activity may watch the same boot. Keep watching for the service,
-        // but do not hold this activity and its panel for the full five minutes.
-        final java.lang.ref.WeakReference<MainActivity> owner = self;
-        bootWatch = new Thread(() -> {
-            for (int i = 0; i < 150; i++) {
-                android.os.SystemClock.sleep(2000);
-                if (boot != Kernel.generation()) return;
-                if (!Kernel.ended()) continue;
-                Kernel.report(boot, () -> {  // this boot's system is gone
-                    BackgroundService.stop();
-                    WifiLink.stop();
-                });
-                if (owner.get() == null) return;
-                String why = Kernel.why(app);
-                Kernel.report(boot, () -> {  // the boot or the activity may have changed during the read
-                    MainActivity a = owner.get();
-                    if (a == null) return;
-                    if (a.startScreen != null) a.startScreen.end();
-                    a.panel.showFailure(
-                            Device.current(app).words(app.getString(R.string.status_failed)).toString(),
-                            why != null ? why : app.getString(R.string.status_failed_detail));
-                });
-                return;
-            }
-        }, "boot-watch");
-        bootWatch.start();
-    }
     /** The phone's own volume, to iOS: only a change, and not while iOS's is landing. */
     private final Runnable volumePoll = new Runnable() {
         @Override
