@@ -4770,7 +4770,7 @@ uint64_t mach_msg(trap::Ctx& c, const MsgArgs& a) {
                   const Port& dp = g->ports[dest_id];
                   const int32_t to =
                       dp.recv_task >= 0 && g->tasks[dp.recv_task].used ? g->tasks[dp.recv_task].pid : -1;
-                  timeline::send(m->sender_pid, to, dp.from_launchd, m->reply_port != 0, m->body, m->body_len);
+                  timeline::send(m->sender_pid, to, dp.from_launchd, m->reply.port != 0, m->body, m->body_len);
                 }
                 enqueue(dest_id, m);
               } else {

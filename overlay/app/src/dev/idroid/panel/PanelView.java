@@ -2373,6 +2373,12 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
         slots.backEnd(commit);
     }
 
+    /** iOS's back swipe with no gesture to follow: in from the middle of the left edge. */
+    void backSwipe() {
+        if (!backStart(screen.left, screen.centerY())) return;
+        backEnd(true);
+    }
+
     void appSwitcher() {
         if (!showsIos() || !slots.isEmpty()) return;
         endFling();
