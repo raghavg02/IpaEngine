@@ -25,7 +25,7 @@ final class FetchBadge {
     /** A pause this long (ms) between two fetches is still the same download. */
     private static final long PAUSE_MS = 3000;
     /** A download shows once it has gone on this long (ms) or got this much. */
-    private static final long SHOWN_AFTER_MS = 1500, SHOWN_AFTER_BYTES = 1 << 20;
+    private static final long SHOWN_AFTER_MS = 2500, SHOWN_AFTER_BYTES = 2 << 20;
     private static final long FADE_MS = 200;
 
     private final Activity activity;

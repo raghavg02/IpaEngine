@@ -48,7 +48,7 @@ type ipswSegment struct{ image, index int }
 
 const (
 	ipswPlainCache = 8 << 20 // decrypted segments kept in memory, for each image
-	ipswKeep       = 64      // MB of the IPSW kept on the disk, by default
+	ipswKeep       = 512     // MB of the IPSW kept on the disk, by default
 )
 
 // openIPSWSource opens the IPSW the index names, or the same file at url, with what is

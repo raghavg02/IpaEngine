@@ -31,6 +31,7 @@ var ipaBoardHeld = []string{
 	"com.apple.geod",                 // locationd
 	"com.apple.pearld",               // backboardd: Face ID
 	"com.apple.BTAudioHALPlugin.xpc", // audiomxd: Bluetooth sound
+	"com.apple.translation.text",     // asked for repeatedly by apps using text translation/WebKit
 }
 
 // ipaBoardJobs are the daemons that stay when app mode runs ipa-board: what an app uses. Each

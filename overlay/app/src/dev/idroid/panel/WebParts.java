@@ -39,7 +39,7 @@ final class WebParts {
             try {
                 ask(store, "keyboard");
                 ask(store, "symbols");
-                if (usedBy(app.bundle, app.program)) ask(store, "web");
+                ask(store, "web");
             } catch (IOException e) {
                 Log.w(TAG, "cannot ask for parts of iOS", e);
             }
