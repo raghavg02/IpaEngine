@@ -29,8 +29,8 @@ permissions:
 
 env:
   # The iDroid release upstream/idroid pins, and its APK's checksum (tools/overlay/prebuilt.sh).
-  IDROID_TAG: v0.11.0
-  IDROID_SHA256: 27369108944b10dbbcd2ed744eb497fe0f6a691b36a92b3a4f38b01d12616e7c
+  IDROID_TAG: v0.13.0
+  IDROID_SHA256: 15ce45c1636adc0d69777b6eaf7499c42d876cc20ae7d689790e86d81407ef68
   # The project's signing certificate. Android updates the app only with the same one.
   CERT_SHA256: e632303f5c22a8aec2165f8ca75cf11d1376eb456bba92dc621e4464c6818489
 
