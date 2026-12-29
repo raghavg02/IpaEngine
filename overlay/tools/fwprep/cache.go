@@ -2094,7 +2094,7 @@ func rewriteForCPU(dir string, o Options) error {
 			}
 			for _, m := range plain {
 				if m.initp&4 != 0 {
-					n += rewriteCode(b, m, o)
+					n += rewriteCode(b, m, o, nil)
 				}
 			}
 			return nil
