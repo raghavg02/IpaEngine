@@ -51,16 +51,29 @@ for b in gpu:bundle gpu-watch:bundle-watch gpu-mac:bundle-mac; do
 done
 
 # iOS's and macOS's side: drivers and daemons the app installs into the root.
-rm -rf camera guest-audio guest-audio-mac guest-gamepad guest-installer guest-dns guest-location
-mkdir -p camera guest-audio guest-audio-mac guest-gamepad guest-installer guest-dns guest-location
+rm -rf camera guest-audio guest-audio-mac guest-gamepad guest-installer guest-dns guest-location \
+       guest-daemon guest-hooks guest-airplay guest-stopwatch
+mkdir -p camera guest-audio guest-audio-mac guest-gamepad guest-installer guest-dns guest-location \
+         guest-daemon guest-hooks/ios guest-hooks/tvos guest-airplay guest-stopwatch/native-clock-phone guest-stopwatch/native-clock-watch
 [ -f $A/camera/ISP.mediacapture ] && cp $A/camera/ISP.mediacapture camera/
+[ -f $A/daemons/idroid-camera-zoom.dylib ] && cp $A/daemons/idroid-camera-zoom.dylib camera/
 [ -d $A/audio/iDroidAudio.driver ] && cp -R $A/audio/iDroidAudio.driver guest-audio/
 [ -d $A/audio-mac/iDroidAudio.driver ] && cp -R $A/audio-mac/iDroidAudio.driver guest-audio-mac/
 [ -d $A/gamepad/GamepadOutput.plugin ] && cp -R $A/gamepad/GamepadOutput.plugin guest-gamepad/
-for d in idroid-installd idroid-pkgclient idroid-map-snapshot.dylib idroid-sensors.dylib; do
+for d in idroid-installd idroid-pkgclient idroid-map-snapshot.dylib idroid-sensors.dylib idroid-airdrop.dylib idroid-status-bar.dylib; do
   [ -f $A/daemons/$d ] && cp $A/daemons/$d guest-installer/
 done
+[ -f $A/daemons/idroid-daemon ] && cp $A/daemons/idroid-daemon guest-daemon/
+[ -f $A/daemons-tv/idroid-daemon ] && cp $A/daemons-tv/idroid-daemon guest-daemon/idroid-daemon-tvos
+[ -d $A/airplay ] && cp -R $A/airplay/. guest-airplay/
+for p in ios tvos; do
+  [ -d "$A/hooks-$p" ] && cp -R "$A/hooks-$p/." "guest-hooks/$p/"
+done
+for side in phone watch; do
+  [ -f "$A/native-clock-$side/idroid-stopwatch.dylib" ] && cp "$A/native-clock-$side/idroid-stopwatch.dylib" "guest-stopwatch/native-clock-$side/"
+done
 [ -f $A/daemons-mac/idroid-mac-input ] && cp $A/daemons-mac/idroid-mac-input guest-installer/
+[ -f $A/daemons-mac/idroid-location ] && cp $A/daemons-mac/idroid-location guest-location/idroid-location-mac
 [ -f $A/daemons/idroid-dns ] && cp $A/daemons/idroid-dns guest-dns/
 [ -f $A/daemons/idroid-location ] && cp $A/daemons/idroid-location guest-location/
 [ -f $A/daemons-mac/idroid-dns ] && cp $A/daemons-mac/idroid-dns guest-dns/idroid-dns-mac
