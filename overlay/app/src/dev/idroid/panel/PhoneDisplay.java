@@ -34,11 +34,11 @@ final class PhoneDisplay {
 
     PhoneDisplay(int requested, int quality, boolean prefer2x, int shortSide, int longSide,
                  int navigation, boolean fillTall) {
-        this(requested, quality, saving, shortSide, longSide, navigation, fillTall, false);
+        this(requested, quality, prefer2x, shortSide, longSide, navigation, fillTall, false);
     }
 
     /** fitted: the space between Android's bars (app mode), which may be shorter than an iPhone's. */
-    PhoneDisplay(int requested, int quality, boolean saving, int shortSide, int longSide,
+    PhoneDisplay(int requested, int quality, boolean prefer2x, int shortSide, int longSide,
                  int navigation, boolean fillTall, boolean fitted) {
         this.shortSide = shortSide;
         this.longSide = longSide;
