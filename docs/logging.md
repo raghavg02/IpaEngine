@@ -14,7 +14,7 @@ Use it to report an app that shows a white screen, closes by itself, or has a bu
 The home screen shows a card while an app is recorded. The recording stays on, also when iOS starts again,
 until you tap **Stop and share** or **Discard**. Discard deletes what was recorded, and so does uninstalling the app.
 
-For a report, open an [issue](https://github.com/Ma7moud3ly/IpaEngine/issues), say what you did and at what
+For a report, open an [issue](https://github.com/Ma7moud3ly/IpaEngine/issues/new/choose), say what you did and at what
 time the problem came, and attach the ZIP.
 
 **Settings > Share logs** makes the same ZIP at any time. Without a recording it has only the short log.

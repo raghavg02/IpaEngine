@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Requirements
+    url: https://github.com/Ma7moud3ly/IpaEngine#requirements
+    about: Which phones and apps can work. Encrypted App Store downloads cannot.
+  - name: Known issues
+    url: https://github.com/Ma7moud3ly/IpaEngine#known-issues
+    about: Problems that are already known

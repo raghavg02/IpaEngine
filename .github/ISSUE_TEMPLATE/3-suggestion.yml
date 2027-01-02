@@ -1,0 +1,20 @@
+name: Suggestion
+description: A new feature, or something that could be better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should IpaEngine do?
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for?
+  - type: input
+    id: app
+    attributes:
+      label: iOS app
+      description: If it is about one app

@@ -1,0 +1,71 @@
+name: IpaEngine itself has a problem
+description: The install of iOS, its start, downloads, settings, updates, battery, or every app at once
+labels: [bug]
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - Installing IpaEngine or iOS
+        - iOS does not start, or stops
+        - Downloads of iOS files
+        - All apps are slow or look wrong
+        - Memory, storage, battery or heat
+        - Home screen, shortcuts or settings
+        - Updating IpaEngine
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: The steps, what you expected, and the exact words of any error. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: IpaEngine version
+      description: In IpaEngine's Settings, under About
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone
+      description: Brand and model
+      placeholder: Samsung Galaxy S23 Ultra
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "14"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        In IpaEngine, Settings > Share logs. Drag the ZIP here. It can hold personal data, and everyone
+        can download it from here.
+  - type: input
+    id: processor
+    attributes:
+      label: Processor
+      placeholder: Snapdragon 8 Gen 2
+  - type: input
+    id: ram
+    attributes:
+      label: RAM
+      placeholder: 8 GB
+  - type: input
+    id: storage
+    attributes:
+      label: Free storage
+      placeholder: 20 GB

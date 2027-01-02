@@ -219,6 +219,9 @@ public class MainActivity extends Activity {
     /** iOS's questions, over iOS; null before onCreate got that far. */
     private AskDialog asks;
     private AppTurn turn;  // app mode only
+    private AppLink links;  // app mode only
+    private AppClipboard clipboard;  // app mode only
+    private AppPicker picker;  // app mode only
     /** App mode's start screen; null in the other modes. */
     private StartScreen startScreen;
 
@@ -540,6 +543,9 @@ public class MainActivity extends Activity {
         if (appMode(device)) {
             startScreen = new StartScreen(this, panel);
             turn = new AppTurn(this, panel, this::applyRequestedOrientation);
+            links = new AppLink(this);
+            clipboard = new AppClipboard(this);
+            picker = new AppPicker(this);
             panel.setWholeEdgesBack(true);
         }
         if (!watch && !mac && !tv && orientationLock == null) panel.setPortraitLocked(true);  // until AppTurn says
@@ -1634,6 +1640,9 @@ public class MainActivity extends Activity {
             batteryDialog.dismiss();
             batteryDialog = null;
         }
+        if (links != null) links.start();
+        if (clipboard != null) clipboard.start();
+        if (picker != null) picker.start();
         refreshPowerState();
         bluetooth.focus(hasWindowFocus() && !isInPictureInPictureMode());
         syncGuestDisplay();
@@ -1682,6 +1691,9 @@ public class MainActivity extends Activity {
         if (asks != null) asks.stop();
         if (turn != null) turn.stop();
         if (visionKeyboard != null) visionKeyboard.close();
+        if (links != null) links.stop();
+        if (clipboard != null) clipboard.stop();
+        if (picker != null) picker.stop();
         bluetooth.focus(false);
         returnKey.cancel();
         inputFocus(false);
@@ -1713,6 +1725,7 @@ public class MainActivity extends Activity {
         syncMic(resumed && hasFocus && !isInPictureInPictureMode());
         bluetooth.focus(resumed && hasFocus && !isInPictureInPictureMode());
         if (hasFocus) GuestClipboard.onPanelFocus(this);
+        if (hasFocus && resumed && clipboard != null) clipboard.focused();
         inputFocus(panelHasFocus() && resumed && !isInPictureInPictureMode());
         if (hasFocus) {
             if (decor != null) decor.removeCallbacks(releaseKeysIfUnfocused);
@@ -2019,6 +2032,7 @@ public class MainActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request == BluetoothPower.ENABLE) bluetooth.enableResult(result == RESULT_OK);
         else if (request == BluetoothPairing.DISCOVERABLE) bluetooth.pairing.result(result);
+        else if (request == AppPicker.REQUEST && picker != null) picker.result(result, data);
     }
 
     /** Seeds macOS with Android's current media volume whenever the volume link connects. */

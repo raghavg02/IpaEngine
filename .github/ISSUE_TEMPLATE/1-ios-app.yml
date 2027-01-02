@@ -1,0 +1,102 @@
+name: An iOS app does not work
+description: It does not install or open, closes, freezes, looks wrong, or something in it fails
+title: "iOS app: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **In the title, write the app's name and version, then the problem.** For example: `iOS app: Notes 2.1 - closes when I tap Login`
+
+        One app and one problem per issue, please. Do not attach the `.ipa` or files of iOS.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - Does not install
+        - Does not open, or stays white or black
+        - Closes by itself
+        - Freezes or is slow
+        - Looks wrong
+        - Sign-in
+        - Permission question (notifications, photos, location…)
+        - Camera, photos or files
+        - Sound or video
+        - Web page inside the app
+        - Internet connection
+        - Keyboard or touch
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: The steps, what you expected, and the exact words of any error. Screenshots help.
+      placeholder: |
+        1. Open the app
+        2. Tap …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: IpaEngine version
+      description: In IpaEngine's Settings, under About
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone
+      description: Brand and model
+      placeholder: Samsung Galaxy S23 Ultra
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "14"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        In IpaEngine, tap ⋮ next to the app > Record logs, repeat the problem, then Stop and share
+        ([how](https://github.com/Ma7moud3ly/IpaEngine/blob/main/docs/logging.md)). Drag the ZIP here.
+        It can hold personal data, and everyone can download it from here.
+  - type: input
+    id: api
+    attributes:
+      label: iOS API or framework
+      description: For developers, if you know which one fails
+      placeholder: PHPickerViewController
+  - type: input
+    id: processor
+    attributes:
+      label: Processor
+      placeholder: Snapdragon 8 Gen 2
+  - type: input
+    id: ram
+    attributes:
+      label: RAM
+      placeholder: 8 GB
+  - type: input
+    id: storage
+    attributes:
+      label: Free storage
+      placeholder: 20 GB
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Graphics
+      description: In IpaEngine's Settings
+      options:
+        - Sharp (3×)
+        - Fast (2×)
